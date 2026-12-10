@@ -1,0 +1,57 @@
+{
+  "sites": [
+    {
+      "id": "b0581e7f-19bf-4d6a-a17b-f14e565b3ac3",
+      "name": "百度资源",
+      "type": 0,
+      "logo": "",
+      "desc": "苹果CMS资源站（2026-12-09 实测可用）",
+      "nsfw": false,
+      "status": true,
+      "api": "https://api.apibdzy.com/api.php/provide/vod/",
+      "extra": {
+        "searchLimit": 20,
+        "gfw": false,
+        "sniffer": {}
+      }
+    },
+    {
+      "id": "82c75695-dab3-46b6-9214-035896189ea6",
+      "name": "光速资源",
+      "type": 0,
+      "logo": "",
+      "desc": "苹果CMS资源站（2026-12-09 实测可用）",
+      "nsfw": false,
+      "status": true,
+      "api": "https://api.guangsuapi.com/api.php/provide/vod/",
+      "extra": {
+        "searchLimit": 20,
+        "gfw": false,
+        "sniffer": {}
+      }
+    },
+    {
+      "id": "2f2a7f26-b0e1-4f65-8205-a2242bfc6453",
+      "name": "金鹰资源",
+      "type": 0,
+      "logo": "",
+      "desc": "苹果CMS资源站（2026-12-09 实测可用）",
+      "nsfw": false,
+      "status": true,
+      "api": "https://jyzyapi.com/api.php/provide/vod/",
+      "extra": {
+        "searchLimit": 20,
+        "gfw": false,
+        "sniffer": {}
+      }
+    }
+  ],
+  "data": [],
+  "lives": [
+    {
+      "name": "Yoursmile",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/yoursmile66/TVBox/main/live.txt",
+      "type": 0
+    }
+  ]
+}
