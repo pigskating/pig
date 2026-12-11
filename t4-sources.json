@@ -1,0 +1,87 @@
+[
+  {
+    "id": "t4-pinguo",
+    "name": "小苹果(T4)",
+    "api": "https://tvbot.ggff.net/pingguo",
+    "nsfw": false,
+    "type": 1,
+    "extra": {
+      "template": "t4"
+    },
+    "status": true,
+    "desc": "2026-12-11 实测：待手机验证（本环境网络阻断，无法实测）"
+  },
+  {
+    "id": "t4-duboku",
+    "name": "独播库(T4)",
+    "api": "https://tvbot.ggff.net/duboku",
+    "nsfw": false,
+    "type": 1,
+    "extra": {
+      "template": "t4"
+    },
+    "status": true,
+    "desc": "2026-12-11 实测：待手机验证（本环境网络阻断，无法实测）"
+  },
+  {
+    "id": "t4-DianYingTanTang",
+    "name": "电影天堂(T4)",
+    "api": "https://py.doube.eu.org/spider?site=DianYingTanTang",
+    "nsfw": false,
+    "type": 1,
+    "extra": {
+      "template": "t4"
+    },
+    "status": false,
+    "desc": "2026-12-11 实测：失效（接口 404，域名已改作他用）"
+  },
+  {
+    "id": "t4-OleVod",
+    "name": "欧乐影院(T4)",
+    "api": "https://py.doube.eu.org/spider?site=OleVod",
+    "nsfw": false,
+    "type": 1,
+    "extra": {
+      "template": "t4"
+    },
+    "status": false,
+    "desc": "2026-12-11 实测：失效（接口 404，域名已改作他用）"
+  },
+  {
+    "id": "t4-Dm84",
+    "name": "动漫巴士(T4)",
+    "api": "https://py.doube.eu.org/spider?site=Dm84",
+    "nsfw": false,
+    "type": 1,
+    "extra": {
+      "template": "t4"
+    },
+    "status": false,
+    "desc": "2026-12-11 实测：失效（接口 404，域名已改作他用）"
+  } 
+ {
+    "id": "py_madou",
+    "name": "🔞麻豆(T4)",
+    "api": "https://py.doube.eu.org/spider?site=MaDou",
+    "nsfw": false,
+    "type": 1,
+    "extra": {
+      "template": "t4"
+    },
+    "status": true,
+    "desc": "2026-12-11 实测：待手机验证（本环境网络阻断，无法实测）"
+  },
+
+{
+    "id": "py_Miss",
+    "name": "🔞MissAV(T4)",
+    "api": "https://py.doube.eu.org/spider?site=Miss",
+    "nsfw": false,
+    "type": 1,
+    "extra": {
+      "template": "t4"
+    },
+    "status": true,
+    "desc": "2026-12-11 实测：待手机验证（本环境网络阻断，无法实测）"
+  },
+]
