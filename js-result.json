@@ -1,235 +1,800 @@
-[
-  {
-    "id": "duonaovod",
-    "name": "多瑙影院",
-    "api": "https://www.duonaovod.com",
-    "nsfw": false,
-    "type": 1,
-    "extra": {
-      "gfw": false,
-      "searchLimit": 12,
-      "js": {
-        "category": [
-          {
-            "text": "首页",
-            "id": "/"
-          },
-          {
-            "text": "电影",
-            "id": "1"
-          },
-          {
-            "text": "电视剧",
-            "id": "2"
-          },
-          {
-            "text": "综艺",
-            "id": "3"
-          },
-          {
-            "text": "动漫",
-            "id": "4"
-          },
-          {
-            "text": "短剧",
-            "id": "57"
-          },
-          {
-            "text": "动作片",
-            "id": "6"
-          },
-          {
-            "text": "喜剧片",
-            "id": "7"
-          },
-          {
-            "text": "爱情片",
-            "id": "8"
-          },
-          {
-            "text": "科幻片",
-            "id": "9"
-          },
-          {
-            "text": "恐怖片",
-            "id": "10"
-          },
-          {
-            "text": "剧情片",
-            "id": "11"
-          },
-          {
-            "text": "奇幻片",
-            "id": "30"
-          },
-          {
-            "text": "战争片",
-            "id": "12"
-          },
-          {
-            "text": "犯罪片",
-            "id": "54"
-          },
-          {
-            "text": "动漫电影",
-            "id": "55"
-          },
-          {
-            "text": "伦理片",
-            "id": "34"
-          },
-          {
-            "text": "国产剧",
-            "id": "13"
-          },
-          {
-            "text": "港台剧",
-            "id": "14"
-          },
-          {
-            "text": "日韩剧",
-            "id": "15"
-          }
-        ],
-        "home": "const cate=env.get(\"category\");const page=env.get(\"page\");if(cate==\"/\"){const $=utils_1.kitty.load(await(0,utils_1.req)(env.baseUrl));const cards=$(\".conch-ctwrap .container\").toArray().map(item=>{const _title=$(item).find(\".hl-rb-title\").toArray();if(!_title.length)return null;const title=$(_title[0]).text().trim();const isCard=$(item).find(\".hl-vod-list\").hasClass(\"swiper-wrapper\");const list=$(item).find(\".hl-row-box .hl-list-wrap .hl-list-item\").toArray();const table=list.map(subItem=>{const a=$(subItem).find(\"a\");const id=a?.attr(\"href\")??\"\";const cover=a?.attr(\"data-original\")??\"\";const title=a?.attr(\"title\")??\"\";const remark=a?.find(\".remarks\")?.text().trim();return{id,cover,title,remark}});if(!table.length)return null;return{type:isCard?\"card\":\"list\",title,videos:table}}).filter(item=>!!item);return{type:\"complex\",data:[{type:\"markdown\",extra:{markdown:`\n> 欢迎使用小猫影视(${utils_1.kitty.VERSION})\n> 该源仅做测试使用，不可用于其他用途\n> 飞机交流群: https://t.me/catmovie1145\n> 小猫其他指南: https://xmpro.netlify.app\n`}},...cards]}}const url=`${env.baseUrl}/index.php/vod/type/id/${cate}/page/${page}.html`;const $=utils_1.kitty.load(await(0,utils_1.req)(url));return $(\".hl-vod-list li\").toArray().map(item=>{const a=$(item).find(\"a\");const id=a.attr(\"href\")??\"\";const cover=a.attr(\"data-original\")??\"\";const title=a.attr(\"title\")??\"\";const remark=$(item).find(\".hl-lc-1.remarks\").text()??\"\";return{id,title,cover,remark}})",
-        "detail": "const id=env.get(\"movieId\");const url=`${env.baseUrl}${id}`;const $=utils_1.kitty.load(await(0,utils_1.req)(url));let desc=$(\".hl-col-xs-12.blurb\").text().trim().replace(\"\\u7B80\\u4ECB\\uFF1A\",\"\");if(desc==\"\\u6682\\u65E0\\u7B80\\u4ECB\")desc=\"\";const tabs=$(\".hl-plays-from a\").toArray().map(item=>{return $(item).text().trim()});const _videos=$(\".hl-tabs-box\").toArray().map(item=>{return $(item).find(\"li a\").toArray().map(item=>{const id=$(item).attr(\"href\")??\"\";const text=$(item).text()??\"\";return{id,text}})});const playlist=tabs.map((title,index)=>{const videos=_videos[index];return{title,videos}});return{desc,playlist}",
-        "search": "const wd=env.get(\"keyword\");const page=env.get(\"page\");const url=`${env.baseUrl}/index.php/vod/search/page/${page}/wd/${wd}.html`;const $=utils_1.kitty.load(await(0,utils_1.req)(url));return $(\".hl-one-list li\").toArray().map(item=>{const a=$(item).find(\"a\");const id=a.attr(\"href\")??\"\";const cover=a.attr(\"data-original\")??\"\";const title=a.attr(\"title\")??\"\";return{id,cover,title,remark:\"\"}})",
-        "parseIframe": "const iframe=env.get(\"iframe\");const html=await(0,utils_1.req)(`${env.baseUrl}${iframe}`);const $=utils_1.kitty.load(html);const script=$(\"script\").toArray().filter(item=>{const text=$(item).text().trim();if(text.startsWith(\"var player_aaaa\"))return true})[0];let code=$(script).text().trim().replace(\"var player_aaaa=\",\"\");code=`(${code})`;const unsafeObj=eval(code);if(unsafeObj.encrypt==\"1\"){unsafeObj.url=unescape(unsafeObj.url)}else if(unsafeObj.encrypt==\"2\"){unsafeObj.url=unescape(atob(unsafeObj.url))}return unsafeObj.url"
+{
+  "sites": [
+    {
+      "id": "2f6819be-3946-4d56-a226-145ca6d9c8b3",
+      "name": "百度资源",
+      "type": 0,
+      "logo": "",
+      "desc": "苹果CMS采集站 · 实测可用（资源约50,019条）",
+      "nsfw": false,
+      "status": true,
+      "api": "https://api.apibdzy.com/api.php/provide/vod/",
+      "extra": {
+        "searchLimit": 20,
+        "gfw": false,
+        "sniffer": {}
       }
-    }
-  },
-  {
-    "id": "mxvod",
-    "name": "MXVOD",
-    "api": "https://www.mxvod.com",
-    "nsfw": false,
-    "type": 1,
-    "extra": {
-      "gfw": false,
-      "searchLimit": 10,
-      "js": {
-        "category": [
-          {
-            "text": "首页",
-            "id": "/"
-          },
-          {
-            "text": "电影",
-            "id": "dianyin"
-          },
-          {
-            "text": "电视剧",
-            "id": "dianshiju"
-          },
-          {
-            "text": "综艺",
-            "id": "zongyi"
-          },
-          {
-            "text": "动漫",
-            "id": "dongman"
-          },
-          {
-            "text": "短剧",
-            "id": "duanju"
-          },
-          {
-            "text": "电影解说",
-            "id": "dianyingjieshuo"
-          },
-          {
-            "text": "直播",
-            "id": "live"
-          },
-          {
-            "text": "体育",
-            "id": "tiyu"
-          }
-        ],
-        "home": "const cate=env.get(\"category\");const page=env.get(\"page\");if(cate==\"/\"){const $=utils_1.kitty.load(await(0,utils_1.req)(env.baseUrl));const banner=$(\".swiper-container .swiper-slide\").toArray().map(item=>{const bb=$(item).find(\".banner\");const id=bb.attr(\"href\")??\"\";const title=bb.attr(\"data-name\")??\"\";const remark=bb.attr(\"data-fname\")??\"\";const cover=env.baseUrl+bb.attr(\"style\").match(/background:\\s*url\\(([^)]+)\\)/)[1];return{id,title,cover,remark}});const list=$(\".content .module\").toArray().map(item=>{if($(item).hasClass(\"homepage_homepage_channelnav\"))return null;const title=$($(item).find(\".module-title\").toArray()[0]).text().trim();const videos=$(item).find(\".module-items .module-item\").toArray().map(item=>{const a=$(item).find(\"a.module-item-title\");const id=a.attr(\"href\")??\"\";const title=a.text().trim();const cover=env.baseUrl+($(item).find(\".module-item-pic img\").attr(\"data-src\")??\"\");const remark=$(item).find(\".module-item-caption\").text().trim();return{id,title,cover,remark}});if(!videos.length)return null;return{type:\"list\",title:title,videos}}).filter(item=>!!item);return{type:\"complex\",data:[{type:\"banner\",videos:banner},{type:\"markdown\",extra:{markdown:`\n> 欢迎使用小猫影视(${utils_1.kitty.VERSION})\n> 该源仅做测试使用，不可用于其他用途\n> 飞机交流群: https://t.me/catmovie1145\n> 小猫其他指南: https://xmpro.netlify.app\n`}},...list]}}const url=`${env.baseUrl}/vodshow/${cate}--------${page}---.html`;const $=utils_1.kitty.load(await(0,utils_1.req)(url));return $($(\".module .module-list\").toArray()[0]).find(\".module-items .module-item\").toArray().map(item=>{const a=$(item).find(\"a\");const img=$(item).find(\"img\");const id=a.attr(\"href\")??\"\";let cover=img.attr(\"data-src\")??\"\";cover=`${env.baseUrl}${cover}`;const title=img.attr(\"alt\")??\"\";const remark=$(item).find(\".module-item-caption\").text()??\"\";return{id,title,cover,remark,playlist:[]}})",
-        "detail": "const id=env.get(\"movieId\");const url=`${env.baseUrl}${id}`;const $=utils_1.kitty.load(await(0,utils_1.req)(url));const desc=($($(\".video-info-header .txtone\").toArray().at(-1)).text()??\"\").trim();const tabs=$(\".play-source-tab a, .module-tab-item\").toArray().map(item=>{const name=$(item).attr(\"data-dropdown-value\")??$(item).find(\"span\").attr(\"data-dropdown-value\");return name});const playlistTable=$(\".module-player-list\").toArray().map(item=>{let id=$(item).attr(\"id\")??\"\";id=id.replace(\"glist-\",\"\");const list=$(item).find(\".sort-item a\").toArray().map(item=>{const text=($(item).text()??\"\").trim();const id=$(item).attr(\"href\")??\"\";return{text,id}});return{id:+id,list}});const playlist=tabs.map((item,index)=>{return{title:item,videos:playlistTable[index].list}});return{desc,playlist}",
-        "search": "const wd=env.get(\"keyword\");const page=env.get(\"page\");const url=`${env.baseUrl}/vodsearch/${wd}----------${page}---.html`;const $=utils_1.kitty.load(await(0,utils_1.req)(url));return $(\".module-search-item\").toArray().map(item=>{const a=$(item).find(\"a\");const img=$(item).find(\"img\");const id=a.attr(\"href\")??\"\";const title=a.attr(\"title\")??\"\";let cover=img.attr(\"data-src\")??\"\";cover=`${env.baseUrl}${cover}`;return{id,title,cover,remark:\"\",desc:\"\",playlist:[]}})",
-        "parseIframe": "return utils_1.kitty.utils.getM3u8WithIframe(env)"
+    },
+    {
+      "id": "7862541e-a573-45aa-b6af-49759d288870",
+      "name": "光速资源",
+      "type": 0,
+      "logo": "",
+      "desc": "苹果CMS采集站 · 实测可用（资源约120,550条）",
+      "nsfw": false,
+      "status": true,
+      "api": "https://api.guangsuapi.com/api.php/provide/vod/",
+      "extra": {
+        "searchLimit": 20,
+        "gfw": false,
+        "sniffer": {}
       }
-    }
-  },
-  {
-    "id": "xiaoyakankan",
-    "name": "小鸭看看",
-    "api": "https://xiaoyakankan.com",
-    "type": 1,
-    "nsfw": false,
-    "extra": {
-      "gfw": true,
-      "js": {
-        "category": [
-          {
-            "text": "首页",
-            "id": "/"
-          },
-          {
-            "text": "电影",
-            "id": "10"
-          },
-          {
-            "text": "连续剧",
-            "id": "11"
-          },
-          {
-            "text": "综艺",
-            "id": "12"
-          },
-          {
-            "text": "动漫",
-            "id": "13"
-          },
-          {
-            "text": "福利",
-            "id": "15"
-          }
-        ],
-        "home": "const cate=env.get(\"category\");if(cate==\"/\"){const $=utils_1.kitty.load(await(0,utils_1.req)(env.baseUrl));const titles=$(\".m4-main .m4-meta\").toArray().map(item=>{return $(item).find(\"h3\").text().trim()});const videos=$(\".m4-main .m4-list\").toArray().map(item=>{return $(item).find(\".item\").toArray().map(subItem=>{const id=$(subItem).find(\"a.link\").attr(\"href\")??\"\";const title=$(subItem).find(\"a.title\").text().trim();const remark=$(subItem).find(\".tag2\").text()??\"\";let cover=$(subItem).find(\"img.img\").attr(\"data-src\")??\"\";if(!!cover&&cover.startsWith(\"//\")){cover=`https:${cover}`}return{id,title,cover,remark}})});const list=titles.map((title,index)=>{return{type:\"list\",title,videos:videos[index]}});return{type:\"complex\",data:[{type:\"markdown\",extra:{markdown:`\n> 欢迎使用小猫影视(${utils_1.kitty.VERSION})\n> 该源仅做测试使用，不可用于其他用途\n> 飞机交流群: https://t.me/catmovie1145\n> 小猫其他指南: https://xmpro.netlify.app\n`}},...list]}}const page=env.get(\"page\");const url=`${env.baseUrl}/cat/${cate}-${page}.html`;const html=await(0,utils_1.req)(url);const $=utils_1.kitty.load(html);return $(\".m4-list .item\").toArray().map(item=>{const img=$(item).find(\"img.img\");const id=$(item).find(\"a.link\").attr(\"href\")??\"\";const title=img.attr(\"alt\")??\"\";let cover=img.attr(\"data-src\")??\"\";if(!!cover&&cover.startsWith(\"//\")){cover=`https:${cover}`}const remark=$(item).find(\".tag1\").text()??\"\";return{id,title,cover,remark,playlist:[]}})",
-        "detail": "const id=env.get(\"movieId\");const url=`${env.baseUrl}${id}`;const html=await(0,utils_1.req)(url);const $=utils_1.kitty.load(html);const div=$(\".m4-vod\");const img=div.find(\"img.img\");let cover=img.attr(\"src\")??\"\";if(!!cover&&cover.startsWith(\"//\")){cover=`https:${cover}`}let desc=$(\".more .info:last-of-type\").text()??\"\";const kPrefix=\"\\u7B80\\u4ECB\\uFF1A\";if(desc.startsWith(kPrefix)){desc=desc.replace(kPrefix,\"\")}else{desc=\"\"}const playlist=[];for(const script of $(\"body script\").toArray()){let cx=$(script).text()??\"\";if(!cx||!cx.includes(\"var pp\"))continue;cx=cx.replace(\"var pp=\",\"\");if(cx.endsWith(\";\"))cx=cx.slice(0,-1);const unsafeJSObj=eval(`(${cx})`);for(const line of unsafeJSObj.lines){const _id=line[0];const text=line[1];const urls=line[3];const videos=$(`div[data-vod='${_id}'] .list a`).toArray().map((item,index)=>{const text=$(item).text().trim();const idx=+($(item).attr(\"data-sou_idx\")??\"0\");const realUrl=urls[idx];return{text,url:realUrl}});playlist.push({title:text,videos})}}return{cover,desc,playlist}"
+    },
+    {
+      "id": "881fefe1-5ffa-4c65-b97c-5b06c6266286",
+      "name": "金鹰资源",
+      "type": 0,
+      "logo": "",
+      "desc": "苹果CMS采集站 · 实测可用（资源约120,531条）",
+      "nsfw": false,
+      "status": true,
+      "api": "https://jyzyapi.com/api.php/provide/vod/",
+      "extra": {
+        "searchLimit": 20,
+        "gfw": false,
+        "sniffer": {}
       }
-    }
-  },
-  {
-    "id": "qnys-zbkys",
-    "name": "真不卡影院",
-    "api": "https://m.dgytlt.com",
-    "nsfw": false,
-    "type": 1,
-    "extra": {
-      "gfw": false,
-      "searchLimit": 10,
-      "js": {
-        "category": [
-          {
-            "text": "电影",
-            "id": "1"
-          },
-          {
-            "text": "电视剧",
-            "id": "2"
-          },
-          {
-            "text": "综艺",
-            "id": "3"
-          },
-          {
-            "text": "综艺",
-            "id": "3"
-          },
-          {
-            "text": "动漫",
-            "id": "4"
-          }
-        ],
-        "home": "const cate=env.get(\"category\");const page=env.get(\"page\");const url=`${env.baseUrl}/vodshow/${cate}--------${page}---.html`;const html=await(0,utils_1.req)(url);const $=utils_1.kitty.load(html);return $(\".stui-vodlist li\").toArray().map(item=>{const a=$(item).find(\"a.stui-vodlist__thumb\");const id=a.attr(\"href\")??\"\";const title=a.attr(\"title\")??\"\";const cover=a.attr(\"data-original\")??\"\";const remark=a.find(\".pic-text.text-right\").text()??\"\";return{id,title,cover,remark}})",
-        "detail": "const id=env.get(\"movieId\");const url=`${env.baseUrl}${id}`;const html=await(0,utils_1.req)(url);const $=utils_1.kitty.load(html);const tabs=$(\".nav.nav-tabs li\").toArray().map(item=>{return $(item).text()??\"\"});const map=$(\".stui-panel_bd div.tab-pane\").toArray().map(item=>{return $(item).find(\"a\").toArray().map(_=>{const text=$(_).text()??\"\";const id=$(_).attr(\"href\")??\"\";return{id,text}})});const playlist=tabs.map((title,index)=>{const videos=map[index];return{title,videos}});const a=$(\".stui-pannel-box .stui-vodlist__thumb.picture.v-thumb\");const title=a.attr(\"title\")??\"\";const cover=a.find(\"img\").attr(\"data-original\")??\"\";const desc=$(\".detail.col-pd\").text()??\"\";return{id,title,cover,desc,playlist}",
-        "search": "const page=env.get(\"page\");const wd=env.get(\"keyword\");const url=`${env.baseUrl}/vodsearch/${wd}----------${page}---.html`;const html=await(0,utils_1.req)(url);const $=utils_1.kitty.load(html);return $(\".stui-vodlist__media li\").toArray().map(item=>{const a=$(item).find(\".v-thumb.stui-vodlist__thumb\");const title=a.attr(\"title\")??\"\";const cover=a.attr(\"data-original\")??\"\";const id=a.attr(\"href\")??\"\";const remark=a.find(\".pic-text.text-right\").text()??\"\";return{id,title,cover,remark}})",
-        "parseIframe": "return utils_1.kitty.utils.getM3u8WithIframe(env)"
+    },
+    {
+      "id": "718792fb-8b65-4db5-9385-464e50fb8359",
+      "name": "光速m3u8专线",
+      "type": 0,
+      "logo": "",
+      "desc": "苹果CMS采集站 · 实测可用（资源约120,550条）",
+      "nsfw": false,
+      "status": true,
+      "api": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8/",
+      "extra": {
+        "searchLimit": 20,
+        "gfw": false,
+        "sniffer": {}
       }
+    },
+    {
+      "id": "744650eb-7c71-4cac-bb88-080320517cfb",
+      "name": "红牛资源",
+      "type": 0,
+      "logo": "",
+      "desc": "苹果CMS采集站 · 实测可用（资源约119,956条）；注意：搜索接口在本环境失败，列表可用",
+      "nsfw": false,
+      "status": false,
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod/",
+      "extra": {
+        "searchLimit": 20,
+        "gfw": false,
+        "sniffer": {}
+      }
+    },
+    {
+      "id": "e3b3606e-3c34-4b8c-8ec2-82fcd58f1e19",
+      "name": "极速资源",
+      "type": 0,
+      "logo": "",
+      "desc": "苹果CMS采集站 · 实测可用（资源约118,881条）；注意：搜索接口在本环境失败，列表可用",
+      "nsfw": false,
+      "status": false,
+      "api": "https://jszyapi.com/api.php/provide/vod/",
+      "extra": {
+        "searchLimit": 20,
+        "gfw": false,
+        "sniffer": {}
+      }
+    },
+    {
+      "id": "duonaovod",
+      "name": "多瑙影院",
+      "api": "https://www.duonaovod.com",
+      "nsfw": false,
+      "type": 1,
+      "extra": {
+        "gfw": false,
+        "searchLimit": 12,
+        "js": {
+          "category": [
+            {
+              "text": "首页",
+              "id": "/"
+            },
+            {
+              "text": "电影",
+              "id": "1"
+            },
+            {
+              "text": "电视剧",
+              "id": "2"
+            },
+            {
+              "text": "综艺",
+              "id": "3"
+            },
+            {
+              "text": "动漫",
+              "id": "4"
+            },
+            {
+              "text": "短剧",
+              "id": "57"
+            },
+            {
+              "text": "动作片",
+              "id": "6"
+            },
+            {
+              "text": "喜剧片",
+              "id": "7"
+            },
+            {
+              "text": "爱情片",
+              "id": "8"
+            },
+            {
+              "text": "科幻片",
+              "id": "9"
+            },
+            {
+              "text": "恐怖片",
+              "id": "10"
+            },
+            {
+              "text": "剧情片",
+              "id": "11"
+            },
+            {
+              "text": "奇幻片",
+              "id": "30"
+            },
+            {
+              "text": "战争片",
+              "id": "12"
+            },
+            {
+              "text": "犯罪片",
+              "id": "54"
+            },
+            {
+              "text": "动漫电影",
+              "id": "55"
+            },
+            {
+              "text": "伦理片",
+              "id": "34"
+            },
+            {
+              "text": "国产剧",
+              "id": "13"
+            },
+            {
+              "text": "港台剧",
+              "id": "14"
+            },
+            {
+              "text": "日韩剧",
+              "id": "15"
+            }
+          ],
+          "home": "const cate=env.get(\"category\");const page=env.get(\"page\");if(cate==\"/\"){const $=utils_1.kitty.load(await(0,utils_1.req)(env.baseUrl));const cards=$(\".conch-ctwrap .container\").toArray().map(item=>{const _title=$(item).find(\".hl-rb-title\").toArray();if(!_title.length)return null;const title=$(_title[0]).text().trim();const isCard=$(item).find(\".hl-vod-list\").hasClass(\"swiper-wrapper\");const list=$(item).find(\".hl-row-box .hl-list-wrap .hl-list-item\").toArray();const table=list.map(subItem=>{const a=$(subItem).find(\"a\");const id=a?.attr(\"href\")??\"\";const cover=a?.attr(\"data-original\")??\"\";const title=a?.attr(\"title\")??\"\";const remark=a?.find(\".remarks\")?.text().trim();return{id,cover,title,remark}});if(!table.length)return null;return{type:isCard?\"card\":\"list\",title,videos:table}}).filter(item=>!!item);return{type:\"complex\",data:[{type:\"markdown\",extra:{markdown:`\n> 欢迎使用小猫影视(${utils_1.kitty.VERSION})\n> 该源仅做测试使用，不可用于其他用途\n> 飞机交流群: https://t.me/catmovie1145\n> 小猫其他指南: https://xmpro.netlify.app\n`}},...cards]}}const url=`${env.baseUrl}/index.php/vod/type/id/${cate}/page/${page}.html`;const $=utils_1.kitty.load(await(0,utils_1.req)(url));return $(\".hl-vod-list li\").toArray().map(item=>{const a=$(item).find(\"a\");const id=a.attr(\"href\")??\"\";const cover=a.attr(\"data-original\")??\"\";const title=a.attr(\"title\")??\"\";const remark=$(item).find(\".hl-lc-1.remarks\").text()??\"\";return{id,title,cover,remark}})",
+          "detail": "const id=env.get(\"movieId\");const url=`${env.baseUrl}${id}`;const $=utils_1.kitty.load(await(0,utils_1.req)(url));let desc=$(\".hl-col-xs-12.blurb\").text().trim().replace(\"\\u7B80\\u4ECB\\uFF1A\",\"\");if(desc==\"\\u6682\\u65E0\\u7B80\\u4ECB\")desc=\"\";const tabs=$(\".hl-plays-from a\").toArray().map(item=>{return $(item).text().trim()});const _videos=$(\".hl-tabs-box\").toArray().map(item=>{return $(item).find(\"li a\").toArray().map(item=>{const id=$(item).attr(\"href\")??\"\";const text=$(item).text()??\"\";return{id,text}})});const playlist=tabs.map((title,index)=>{const videos=_videos[index];return{title,videos}});return{desc,playlist}",
+          "search": "const wd=env.get(\"keyword\");const page=env.get(\"page\");const url=`${env.baseUrl}/index.php/vod/search/page/${page}/wd/${wd}.html`;const $=utils_1.kitty.load(await(0,utils_1.req)(url));return $(\".hl-one-list li\").toArray().map(item=>{const a=$(item).find(\"a\");const id=a.attr(\"href\")??\"\";const cover=a.attr(\"data-original\")??\"\";const title=a.attr(\"title\")??\"\";return{id,cover,title,remark:\"\"}})",
+          "parseIframe": "const iframe=env.get(\"iframe\");const html=await(0,utils_1.req)(`${env.baseUrl}${iframe}`);const $=utils_1.kitty.load(html);const script=$(\"script\").toArray().filter(item=>{const text=$(item).text().trim();if(text.startsWith(\"var player_aaaa\"))return true})[0];let code=$(script).text().trim().replace(\"var player_aaaa=\",\"\");code=`(${code})`;const unsafeObj=eval(code);if(unsafeObj.encrypt==\"1\"){unsafeObj.url=unescape(unsafeObj.url)}else if(unsafeObj.encrypt==\"2\"){unsafeObj.url=unescape(atob(unsafeObj.url))}return unsafeObj.url"
+        }
+      },
+      "status": false,
+      "desc": "2026-12-11实测：目标站404/CF拦截，已失效"
+    },
+    {
+      "id": "mxvod",
+      "name": "MXVOD",
+      "api": "https://www.mxvod.com",
+      "nsfw": false,
+      "type": 1,
+      "extra": {
+        "gfw": false,
+        "searchLimit": 10,
+        "js": {
+          "category": [
+            {
+              "text": "首页",
+              "id": "/"
+            },
+            {
+              "text": "电影",
+              "id": "dianyin"
+            },
+            {
+              "text": "电视剧",
+              "id": "dianshiju"
+            },
+            {
+              "text": "综艺",
+              "id": "zongyi"
+            },
+            {
+              "text": "动漫",
+              "id": "dongman"
+            },
+            {
+              "text": "短剧",
+              "id": "duanju"
+            },
+            {
+              "text": "电影解说",
+              "id": "dianyingjieshuo"
+            },
+            {
+              "text": "直播",
+              "id": "live"
+            },
+            {
+              "text": "体育",
+              "id": "tiyu"
+            }
+          ],
+          "home": "const cate=env.get(\"category\");const page=env.get(\"page\");if(cate==\"/\"){const $=utils_1.kitty.load(await(0,utils_1.req)(env.baseUrl));const banner=$(\".swiper-container .swiper-slide\").toArray().map(item=>{const bb=$(item).find(\".banner\");const id=bb.attr(\"href\")??\"\";const title=bb.attr(\"data-name\")??\"\";const remark=bb.attr(\"data-fname\")??\"\";const cover=env.baseUrl+bb.attr(\"style\").match(/background:\\s*url\\(([^)]+)\\)/)[1];return{id,title,cover,remark}});const list=$(\".content .module\").toArray().map(item=>{if($(item).hasClass(\"homepage_homepage_channelnav\"))return null;const title=$($(item).find(\".module-title\").toArray()[0]).text().trim();const videos=$(item).find(\".module-items .module-item\").toArray().map(item=>{const a=$(item).find(\"a.module-item-title\");const id=a.attr(\"href\")??\"\";const title=a.text().trim();const cover=env.baseUrl+($(item).find(\".module-item-pic img\").attr(\"data-src\")??\"\");const remark=$(item).find(\".module-item-caption\").text().trim();return{id,title,cover,remark}});if(!videos.length)return null;return{type:\"list\",title:title,videos}}).filter(item=>!!item);return{type:\"complex\",data:[{type:\"banner\",videos:banner},{type:\"markdown\",extra:{markdown:`\n> 欢迎使用小猫影视(${utils_1.kitty.VERSION})\n> 该源仅做测试使用，不可用于其他用途\n> 飞机交流群: https://t.me/catmovie1145\n> 小猫其他指南: https://xmpro.netlify.app\n`}},...list]}}const url=`${env.baseUrl}/vodshow/${cate}--------${page}---.html`;const $=utils_1.kitty.load(await(0,utils_1.req)(url));return $($(\".module .module-list\").toArray()[0]).find(\".module-items .module-item\").toArray().map(item=>{const a=$(item).find(\"a\");const img=$(item).find(\"img\");const id=a.attr(\"href\")??\"\";let cover=img.attr(\"data-src\")??\"\";cover=`${env.baseUrl}${cover}`;const title=img.attr(\"alt\")??\"\";const remark=$(item).find(\".module-item-caption\").text()??\"\";return{id,title,cover,remark,playlist:[]}})",
+          "detail": "const id=env.get(\"movieId\");const url=`${env.baseUrl}${id}`;const $=utils_1.kitty.load(await(0,utils_1.req)(url));const desc=($($(\".video-info-header .txtone\").toArray().at(-1)).text()??\"\").trim();const tabs=$(\".play-source-tab a, .module-tab-item\").toArray().map(item=>{const name=$(item).attr(\"data-dropdown-value\")??$(item).find(\"span\").attr(\"data-dropdown-value\");return name});const playlistTable=$(\".module-player-list\").toArray().map(item=>{let id=$(item).attr(\"id\")??\"\";id=id.replace(\"glist-\",\"\");const list=$(item).find(\".sort-item a\").toArray().map(item=>{const text=($(item).text()??\"\").trim();const id=$(item).attr(\"href\")??\"\";return{text,id}});return{id:+id,list}});const playlist=tabs.map((item,index)=>{return{title:item,videos:playlistTable[index].list}});return{desc,playlist}",
+          "search": "const wd=env.get(\"keyword\");const page=env.get(\"page\");const url=`${env.baseUrl}/vodsearch/${wd}----------${page}---.html`;const $=utils_1.kitty.load(await(0,utils_1.req)(url));return $(\".module-search-item\").toArray().map(item=>{const a=$(item).find(\"a\");const img=$(item).find(\"img\");const id=a.attr(\"href\")??\"\";const title=a.attr(\"title\")??\"\";let cover=img.attr(\"data-src\")??\"\";cover=`${env.baseUrl}${cover}`;return{id,title,cover,remark:\"\",desc:\"\",playlist:[]}})",
+          "parseIframe": "return utils_1.kitty.utils.getM3u8WithIframe(env)"
+        }
+      },
+      "status": false,
+      "desc": "2026-12-11实测：目标站404/CF拦截，已失效"
+    },
+    {
+      "id": "xiaoyakankan",
+      "name": "小鸭看看",
+      "api": "https://xiaoyakankan.com",
+      "type": 1,
+      "nsfw": false,
+      "extra": {
+        "gfw": true,
+        "js": {
+          "category": [
+            {
+              "text": "首页",
+              "id": "/"
+            },
+            {
+              "text": "电影",
+              "id": "10"
+            },
+            {
+              "text": "连续剧",
+              "id": "11"
+            },
+            {
+              "text": "综艺",
+              "id": "12"
+            },
+            {
+              "text": "动漫",
+              "id": "13"
+            },
+            {
+              "text": "福利",
+              "id": "15"
+            }
+          ],
+          "home": "const cate=env.get(\"category\");if(cate==\"/\"){const $=utils_1.kitty.load(await(0,utils_1.req)(env.baseUrl));const titles=$(\".m4-main .m4-meta\").toArray().map(item=>{return $(item).find(\"h3\").text().trim()});const videos=$(\".m4-main .m4-list\").toArray().map(item=>{return $(item).find(\".item\").toArray().map(subItem=>{const id=$(subItem).find(\"a.link\").attr(\"href\")??\"\";const title=$(subItem).find(\"a.title\").text().trim();const remark=$(subItem).find(\".tag2\").text()??\"\";let cover=$(subItem).find(\"img.img\").attr(\"data-src\")??\"\";if(!!cover&&cover.startsWith(\"//\")){cover=`https:${cover}`}return{id,title,cover,remark}})});const list=titles.map((title,index)=>{return{type:\"list\",title,videos:videos[index]}});return{type:\"complex\",data:[{type:\"markdown\",extra:{markdown:`\n> 欢迎使用小猫影视(${utils_1.kitty.VERSION})\n> 该源仅做测试使用，不可用于其他用途\n> 飞机交流群: https://t.me/catmovie1145\n> 小猫其他指南: https://xmpro.netlify.app\n`}},...list]}}const page=env.get(\"page\");const url=`${env.baseUrl}/cat/${cate}-${page}.html`;const html=await(0,utils_1.req)(url);const $=utils_1.kitty.load(html);return $(\".m4-list .item\").toArray().map(item=>{const img=$(item).find(\"img.img\");const id=$(item).find(\"a.link\").attr(\"href\")??\"\";const title=img.attr(\"alt\")??\"\";let cover=img.attr(\"data-src\")??\"\";if(!!cover&&cover.startsWith(\"//\")){cover=`https:${cover}`}const remark=$(item).find(\".tag1\").text()??\"\";return{id,title,cover,remark,playlist:[]}})",
+          "detail": "const id=env.get(\"movieId\");const url=`${env.baseUrl}${id}`;const html=await(0,utils_1.req)(url);const $=utils_1.kitty.load(html);const div=$(\".m4-vod\");const img=div.find(\"img.img\");let cover=img.attr(\"src\")??\"\";if(!!cover&&cover.startsWith(\"//\")){cover=`https:${cover}`}let desc=$(\".more .info:last-of-type\").text()??\"\";const kPrefix=\"\\u7B80\\u4ECB\\uFF1A\";if(desc.startsWith(kPrefix)){desc=desc.replace(kPrefix,\"\")}else{desc=\"\"}const playlist=[];for(const script of $(\"body script\").toArray()){let cx=$(script).text()??\"\";if(!cx||!cx.includes(\"var pp\"))continue;cx=cx.replace(\"var pp=\",\"\");if(cx.endsWith(\";\"))cx=cx.slice(0,-1);const unsafeJSObj=eval(`(${cx})`);for(const line of unsafeJSObj.lines){const _id=line[0];const text=line[1];const urls=line[3];const videos=$(`div[data-vod='${_id}'] .list a`).toArray().map((item,index)=>{const text=$(item).text().trim();const idx=+($(item).attr(\"data-sou_idx\")??\"0\");const realUrl=urls[idx];return{text,url:realUrl}});playlist.push({title:text,videos})}}return{cover,desc,playlist}"
+        }
+      },
+      "status": true,
+      "desc": "站点可访问但含成人专区，介意者禁用"
+    },
+    {
+      "id": "qnys-zbkys",
+      "name": "真不卡影院",
+      "api": "https://m.dgytlt.com",
+      "nsfw": false,
+      "type": 1,
+      "extra": {
+        "gfw": false,
+        "searchLimit": 10,
+        "js": {
+          "category": [
+            {
+              "text": "电影",
+              "id": "1"
+            },
+            {
+              "text": "电视剧",
+              "id": "2"
+            },
+            {
+              "text": "综艺",
+              "id": "3"
+            },
+            {
+              "text": "综艺",
+              "id": "3"
+            },
+            {
+              "text": "动漫",
+              "id": "4"
+            }
+          ],
+          "home": "const cate=env.get(\"category\");const page=env.get(\"page\");const url=`${env.baseUrl}/vodshow/${cate}--------${page}---.html`;const html=await(0,utils_1.req)(url);const $=utils_1.kitty.load(html);return $(\".stui-vodlist li\").toArray().map(item=>{const a=$(item).find(\"a.stui-vodlist__thumb\");const id=a.attr(\"href\")??\"\";const title=a.attr(\"title\")??\"\";const cover=a.attr(\"data-original\")??\"\";const remark=a.find(\".pic-text.text-right\").text()??\"\";return{id,title,cover,remark}})",
+          "detail": "const id=env.get(\"movieId\");const url=`${env.baseUrl}${id}`;const html=await(0,utils_1.req)(url);const $=utils_1.kitty.load(html);const tabs=$(\".nav.nav-tabs li\").toArray().map(item=>{return $(item).text()??\"\"});const map=$(\".stui-panel_bd div.tab-pane\").toArray().map(item=>{return $(item).find(\"a\").toArray().map(_=>{const text=$(_).text()??\"\";const id=$(_).attr(\"href\")??\"\";return{id,text}})});const playlist=tabs.map((title,index)=>{const videos=map[index];return{title,videos}});const a=$(\".stui-pannel-box .stui-vodlist__thumb.picture.v-thumb\");const title=a.attr(\"title\")??\"\";const cover=a.find(\"img\").attr(\"data-original\")??\"\";const desc=$(\".detail.col-pd\").text()??\"\";return{id,title,cover,desc,playlist}",
+          "search": "const page=env.get(\"page\");const wd=env.get(\"keyword\");const url=`${env.baseUrl}/vodsearch/${wd}----------${page}---.html`;const html=await(0,utils_1.req)(url);const $=utils_1.kitty.load(html);return $(\".stui-vodlist__media li\").toArray().map(item=>{const a=$(item).find(\".v-thumb.stui-vodlist__thumb\");const title=a.attr(\"title\")??\"\";const cover=a.attr(\"data-original\")??\"\";const id=a.attr(\"href\")??\"\";const remark=a.find(\".pic-text.text-right\").text()??\"\";return{id,title,cover,remark}})",
+          "parseIframe": "return utils_1.kitty.utils.getM3u8WithIframe(env)"
+        }
+      },
+      "status": false,
+      "desc": "2026-12-11实测：目标站404/CF拦截，已失效"
+    },
+    {
+      "id": "999tv",
+      "name": "999tv",
+      "api": "https://999tv.app",
+      "type": 1,
+      "nsfw": false,
+      "extra": {
+        "js": {
+          "category": [
+            {
+              "text": "电影",
+              "id": "20"
+            },
+            {
+              "text": "连续剧",
+              "id": "21"
+            },
+            {
+              "text": "综艺片",
+              "id": "22"
+            },
+            {
+              "text": "伦理片",
+              "id": "23"
+            },
+            {
+              "text": "动漫片",
+              "id": "24"
+            },
+            {
+              "text": "短剧大片",
+              "id": "25"
+            },
+            {
+              "text": "体育赛事",
+              "id": "26"
+            }
+          ],
+          "home": "const cate = env.get(\"category\")\r\n    const page = env.get(\"page\")\r\n    const url = `${env.baseUrl}/index.php/vod/show/id/${cate}/page/${page}.html`\r\n    const html = await req(url)\r\n    const $ = kitty.load(html)\r\n    return $(\".module a.module-poster-item.module-item\").toArray().map(item=> {\r\n      const id = $(item).attr(\"href\") ?? \"\"\r\n      const title = $(item).attr(\"title\") ?? \"\"\r\n      const remark = $(item).find(\".module-item-note\").text() ?? \"\"\r\n      const cover = $(item).find(\".lazy.lazyload\").attr(\"data-original\") ?? \"\"\r\n      return { id, title, cover, remark, playlist: [] }\r\n    })",
+          "detail": "const id = env.get(\"movieId\")\r\n    const url = `${env.baseUrl}${id}`\r\n    const html = await req(url)\r\n    const $ = kitty.load(html)\r\n    const desc = $(\".show-desc\").text()\r\n    const title = $(\".module-info-heading h1\").text()\r\n    const cover = $(\".ls-is-cached.lazy.lazyload\").attr(\"data-original\") ?? \"\"\r\n    // FIXME(d1y): 多源\r\n    const player: IPlaylistVideo[] = $(\".module-play-list-link\").toArray().map(item=> {\r\n      const text = $(item).text()\r\n      const id = $(item).attr(\"href\") ?? \"\"\r\n      return { text, id }\r\n    })\r\n    return {\r\n      id,\r\n      title,\r\n      cover,\r\n      desc,\r\n      remark: \"\",\r\n      playlist: [{ title: \"999TV\", videos: player }],\r\n    }",
+          "search": "// FIXME(d1y): 它这里有反爬虫策略, 返回的html在调戏我\r\n    const wd = env.get(\"keyword\")\r\n    const page = env.get(\"page\")\r\n    const url = `${env.baseUrl}/index.php/vod/search/page/${page}/wd/${wd}.html`\r\n    const html = await req(url)\r\n    const $ = kitty.load(html)\r\n    return $(\".module-items.module-card-items .module-card-item\").toArray().map(item=> {\r\n      const a = $(item).find(\"a.module-card-item-poster\")\r\n      const img = $(item).find(\"img\")\r\n      const id = a.attr(\"href\") ?? \"\"\r\n      const title = img.attr(\"alt\") ?? \"\"\r\n      const cover = img.attr(\"data-original\") ?? \"\"\r\n      const remark = $(item).find(\".module-card-item-class\").text()\r\n      return { id, title, cover, remark, playlist: [] }\r\n    })",
+          "parseIframe": "return kitty.utils.getM3u8WithIframe(env)"
+        }
+      },
+      "desc": "2026-12-11新源（待手机验证）；来源 fcurrk/kitty",
+      "status": true
+    },
+    {
+      "id": "cnotv",
+      "name": "明月影视",
+      "api": "https://cnotv.com",
+      "type": 1,
+      "nsfw": false,
+      "extra": {
+        "js": {
+          "category": [
+            {
+              "text": "电影",
+              "id": "1"
+            },
+            {
+              "text": "电视剧",
+              "id": "2"
+            },
+            {
+              "text": "综艺",
+              "id": "3"
+            },
+            {
+              "text": "动漫",
+              "id": "4"
+            },
+            {
+              "text": "体育记录",
+              "id": "5"
+            },
+            {
+              "text": "短剧",
+              "id": "51"
+            }
+          ],
+          "home": "const cate = env.get('category')\r\n    const page = env.get('page')\r\n    const url = `${env.baseUrl}/vodshow/${cate}--------${page}---.html`\r\n    const html = await req(url)\r\n    const $ = kitty.load(html)\r\n    return $($(\".module .module-list\").toArray()[0]).find(\".module-items .module-item\").toArray().map(item => {\r\n      const a = $(item).find(\"a\")\r\n      const img = $(item).find(\"img\")\r\n      const id = a.attr(\"href\") ?? \"\"\r\n      const cover = img.attr(\"data-src\") ?? \"\"\r\n      const title = img.attr(\"alt\") ?? \"\"\r\n      const remark = $(item).find('.module-item-text').text() ?? \"\"\r\n      return { id, title, cover, remark, playlist: [] }\r\n    })",
+          "detail": "const id = env.get(\"movieId\")\r\n    const url = `${env.baseUrl}${id}`\r\n    const html = await req(url)\r\n    const $ = kitty.load(html)\r\n    const title = $('.page-title').text() ?? \"\"\r\n    const cover = $('.video-cover img').attr('data-src') ?? \"\"\r\n    const desc = $(\".video-info-item.video-info-content.vod_content span\").text() ?? \"\"\r\n    const tabs = $('.play-source-tab a, .module-tab-item').toArray().map(item => {\r\n      const name = $(item).attr(\"data-dropdown-value\") ?? \"默认\"\r\n      return name\r\n    })\r\n    const playlistTable = $(\".module-player-list\").toArray().map(item => {\r\n      let id = $(item).attr(\"id\") ?? \"\"\r\n      id = id.replace(\"glist-\", \"\")\r\n      const list = $(item).find(\".sort-item a\").toArray().map(item => {\r\n        const text = ($(item).text() ?? \"\").trim()\r\n        const id = $(item).attr(\"href\") ?? \"\"\r\n        return <IPlaylistVideo>{ text, id }\r\n      })\r\n      return { id: +id, list }\r\n    })\r\n    const playlist = tabs.map((item, index) => {\r\n      return <IPlaylist>{\r\n        title: item,\r\n        videos: playlistTable[index].list\r\n      }\r\n    })\r\n    return { id, cover, title, remark: \"\", desc, playlist }",
+          "search": "const wd = env.get(\"keyword\")\r\n    const page = env.get(\"page\")\r\n    const url = `${env.baseUrl}/vodsearch/${wd}----------${page}---.html`\r\n    const html = await req(url)\r\n    const $ = kitty.load(html)\r\n    return $(\".module-search-item\").toArray().map(item => {\r\n      const a = $(item).find(\"a\")\r\n      const img = $(item).find(\"img\")\r\n      const id = a.attr(\"href\") ?? \"\"\r\n      const title = a.attr(\"title\") ?? \"\"\r\n      const cover = img.attr(\"data-src\") ?? \"\"\r\n      return { id, title, cover, remark: \"\", desc: \"\", playlist: [] }\r\n    })",
+          "parseIframe": "return kitty.utils.getM3u8WithIframe(env)"
+        }
+      },
+      "desc": "2026-12-11新源（高可信）；来源 fcurrk/kitty",
+      "status": true
+    },
+    {
+      "id": "feituys",
+      "name": "飞天影视",
+      "api": "https://www.feitu.tv",
+      "type": 1,
+      "nsfw": false,
+      "extra": {
+        "js": {
+          "category": [
+            {
+              "text": "电影",
+              "id": "1"
+            },
+            {
+              "text": "连续剧",
+              "id": "2"
+            },
+            {
+              "text": "综艺",
+              "id": "3"
+            },
+            {
+              "text": "动漫",
+              "id": "4"
+            },
+            {
+              "text": "超爽短剧",
+              "id": "110"
+            }
+          ],
+          "home": "const cate = env.get(\"category\")\r\n    const page = env.get(\"page\")\r\n    const url = `${env.baseUrl}/filter/${cate}/page/${page}`\r\n    const html = await req(url)\r\n    const $ = kitty.load(html)\r\n    return $(\".hl-vod-list li\").toArray().map(item => {\r\n      const a = $(item).find(\"a\")\r\n      const title = a.attr(\"title\") ?? \"\"\r\n      const id = a.attr(\"href\") ?? \"\"\r\n      const cover = a.attr(\"data-original\") ?? \"\"\r\n      const remark = a.find(\".hl-lc-1.remarks\").text() ?? \"\"\r\n      return { id, title, cover, remark }\r\n    })",
+          "detail": "const id = env.get(\"movieId\")\r\n    const url = `${env.baseUrl}${id}`\r\n    const html = await req(url)\r\n    const $ = kitty.load(html)\r\n    const span = $(\".hl-dc-pic .hl-item-thumb.hl-lazy\")\r\n    const cover = span.attr(\"data-original\") ?? \"\"\r\n    const title = span.attr(\"title\") ?? \"\"\r\n    const tabs = $(\".hl-plays-from a\").toArray().map(item => {\r\n      return $(item).text().trim()\r\n    })\r\n    const map = $(\".hl-tabs-box\").toArray().map(item => {\r\n      return $(item).find(\"a\").toArray().map(item => {\r\n        const text = $(item).text() ?? \"\"\r\n        const id = $(item).attr(\"href\") ?? \"\"\r\n        return <IPlaylistVideo>{ id, text }\r\n      })\r\n    })\r\n    const playlist = tabs.map((title, index) => {\r\n      const videos = map[index]\r\n      return <IPlaylist>{ title, videos }\r\n    })\r\n    let desc = \"\"\r\n    {\r\n      const _ = $(\".hl-full-box li\").toArray().at(-1)\r\n      let text = $(_).text() ?? \"\"\r\n      if (text.startsWith(\"简介\")) {\r\n        text = text.replace(\"简介：\", \"\")\r\n        if (text != \"暂无简介\") {\r\n          desc = text\r\n        }\r\n      }\r\n    }\r\n    return { id, cover, title, desc, playlist }",
+          "search": "const page = env.get(\"page\")\r\n    const wd = env.get(\"keyword\")\r\n    const url = `${env.baseUrl}/search/${wd}-${page}/`\r\n    const html = await req(url)\r\n    const $ = kitty.load(html)\r\n    return $(\".hl-one-list li\").toArray().map(item => {\r\n      const a = $(item).find(\"a\")\r\n      const id = a.attr(\"href\") ?? \"\"\r\n      const title = a.attr(\"title\") ?? \"\"\r\n      const cover = a.attr(\"data-original\") ?? \"\"\r\n      const remark = $(item).find(\".hl-text-conch.score\").text() ?? \"\"\r\n      return { id, title, cover, remark }\r\n    })",
+          "parseIframe": "return kitty.utils.getM3u8WithIframe(env)"
+        }
+      },
+      "desc": "2026-12-11新源（待手机验证）；来源 fcurrk/kitty",
+      "status": true
+    },
+    {
+      "id": "hanjukankan$",
+      "name": "韩剧看看",
+      "api": "https://www.hanjukankan.com",
+      "type": 1,
+      "nsfw": false,
+      "extra": {
+        "gfw": false,
+        "searchLimit": 16,
+        "js": {
+          "category": [
+            {
+              "text": "韩剧",
+              "id": "/xvs1xatxbtxctxdtxetxftxgtxhtatbtct.html"
+            },
+            {
+              "text": "韩影",
+              "id": "/xvs2xatxbtxctxdtxetxftxgtxhtatbtct.html"
+            },
+            {
+              "text": "韩综",
+              "id": "/xvs3xatxbtxctxdtxetxftxgtxhtatbtct.html"
+            }
+          ],
+          "home": "const cate = env.get('category')\r\n    const page = env.get('page')\r\n    const url = `${env.baseUrl}${cate}?page=${page}`\r\n    const html = await req(url)\r\n    const $ = kitty.load(html)\r\n    return $('a.module-poster-item.module-item').toArray().map(item => {\r\n      const id = $(item).attr(\"href\") ?? \"\"\r\n      const title = $(item).attr(\"title\") ?? \"\"\r\n      const cover = $(item).find(\"img\").attr(\"data-original\") ?? \"\"\r\n      const remark = $(item).find(\".module-item-note\").text().trim()\r\n      return { id, title, cover, remark }\r\n    })",
+          "detail": "const id = env.get('movieId')\r\n    const html = await req(`${env.baseUrl}${id}`)\r\n    const $ = kitty.load(html)\r\n\r\n    const title = $('h1, .title, .module-info-heading .module-info-title').text().trim()\r\n    const cover = $('.module-info-poster img, .pic img').attr('data-original') ||\r\n      $('.module-info-poster img, .pic img').attr('src') || \"\"\r\n    const desc = $('.module-info-introduction, .content_desc, .vod_content').text().trim()\r\n\r\n    const playlist: IPlaylist[] = []\r\n    $('.module-play-list').each((i, el) => {\r\n      const lineTitle = $(el).find('.module-tab-item, .title').text().trim() || `线路${i + 1}`\r\n      const videos = $(el).find('a').toArray().map(a => {\r\n        const href = $(a).attr('href') ?? \"\"\r\n        const text = $(a).text().trim()\r\n        return { id: href, text }\r\n      })\r\n      playlist.push({ title: lineTitle, videos })\r\n    })\r\n\r\n    return { id, title, cover, desc, playlist }",
+          "search": "const wd = env.get('keyword')\r\n    const page = env.get('page')\r\n    const url = `${env.baseUrl}/xvseabcdefghigklm.html?wd=${encodeURIComponent(wd)}&page=${page}`\r\n    const html = await req(url)\r\n    const $ = kitty.load(html)\r\n\r\n    return $('.module-items .module-item').toArray().map(item => {\r\n      const a = $(item).find(\"a\")\r\n      const img = $(item).find('img').first()\r\n      return {\r\n        id: a.attr('href') ?? \"\",\r\n        title: a.attr('title') || img.attr('alt') || \"\",\r\n        cover: img.attr('data-original') || img.attr('src') || \"\",\r\n        remark: $(item).find('.module-item-note').text().trim() || \"\"\r\n      }\r\n    })",
+          "parseIframe": "return kitty.utils.getM3u8WithIframe(env)"
+        }
+      },
+      "desc": "2026-12-11新源（待手机验证）；来源 fcurrk/kitty",
+      "status": true
+    },
+    {
+      "id": "jsdy$",
+      "name": "极速电影",
+      "api": "https://32d.cc",
+      "type": 1,
+      "nsfw": false,
+      "extra": {
+        "js": {
+          "category": [
+            {
+              "text": "电影",
+              "id": "1"
+            },
+            {
+              "text": "电视剧",
+              "id": "2"
+            },
+            {
+              "text": "综艺",
+              "id": "3"
+            },
+            {
+              "text": "动漫",
+              "id": "4"
+            },
+            {
+              "text": "短剧",
+              "id": "5"
+            }
+          ],
+          "home": "const cate = env.get('category')\r\n    const page = env.get('page')\r\n    const url = `${env.baseUrl}/index.php/vod/type/id/${cate}/page/${page}.html`\r\n    const html = await req(url)\r\n    const $ = kitty.load(html)\r\n    return $(\".stui-vodlist__item\").toArray().map(item => {\r\n      const a = $(item).find(\"a.stui-vodlist__thumb\")\r\n      const id = a.attr(\"href\") ?? \"\"\r\n      const title = a.attr(\"title\") ?? \"\"\r\n      let cover = a.find(\"img\").attr(\"data-original\") ?? \"\"\r\n      cover = `${env.baseUrl}${cover}`\r\n      return { id, title, cover }\r\n    })",
+          "detail": "const id = env.get(\"movieId\")\r\n    const url = `${env.baseUrl}${id}`\r\n    const html = await req(url)\r\n    const $ = kitty.load(html)\r\n    const a = $(\".stui-content.col-pd a.stui-vodlist__thumb\")\r\n    const title = a.attr(\"title\") ?? \"\"\r\n    let cover = a.find(\"img\").attr(\"data-original\") ?? \"\"\r\n    cover = `${env.baseUrl}${cover}`\r\n    const desc = ($(\".stui-content__desc\").text() ?? \"\").trim()\r\n    const player = $(\".stui-content__playlist li\").toArray().map(item => {\r\n      const a = $(item).find(\"a\")\r\n      const id = a.attr(\"href\") ?? \"\"\r\n      const text = a.attr(\"title\") ?? \"\"\r\n      return <IPlaylistVideo>{ id, text }\r\n    })\r\n    const playlist = <IPlaylist>{ title: \"极速播放\", videos: player }\r\n    return { id, title, cover, desc, remark: \"\", playlist: [playlist] }",
+          "search": "const page = env.get(\"page\")\r\n    const wd = env.get(\"keyword\")\r\n    const url = `${env.baseUrl}/index.php/vod/search/page/${page}/wd/${wd}.html`\r\n    const html = await req(url)\r\n    const $ = kitty.load(html)\r\n    return $(\".stui-vodlist__item\").toArray().map(item => {\r\n      const a = $(item).find(\"a.stui-vodlist__thumb\")\r\n      const id = a.attr(\"href\") ?? \"\"\r\n      const title = a.attr(\"title\") ?? \"\"\r\n      let cover = a.find(\"img\").attr(\"data-original\") ?? \"\"\r\n      cover = `${env.baseUrl}${cover}`\r\n      return { id, title, cover }\r\n    })",
+          "parseIframe": "return kitty.utils.getM3u8WithIframe(env)"
+        }
+      },
+      "desc": "2026-12-11新源（待手机验证）；来源 fcurrk/kitty",
+      "status": true
+    },
+    {
+      "id": "nnyy",
+      "name": "努努影院",
+      "api": "https://www.huibangpaint.com",
+      "type": 1,
+      "nsfw": false,
+      "extra": {
+        "js": {
+          "category": [
+            {
+              "id": "1",
+              "text": "电影"
+            },
+            {
+              "id": "2",
+              "text": "电视剧"
+            },
+            {
+              "id": "3",
+              "text": "综艺"
+            },
+            {
+              "id": "4",
+              "text": "动漫"
+            },
+            {
+              "id": "40",
+              "text": "短剧"
+            },
+            {
+              "id": "20",
+              "text": "动画片"
+            },
+            {
+              "id": "6",
+              "text": "动作片"
+            },
+            {
+              "id": "7",
+              "text": "喜剧片"
+            },
+            {
+              "id": "8",
+              "text": "爱情片"
+            },
+            {
+              "id": "9",
+              "text": "科幻片"
+            },
+            {
+              "id": "10",
+              "text": "恐怖片"
+            },
+            {
+              "id": "11",
+              "text": "剧情片"
+            },
+            {
+              "id": "12",
+              "text": "战争片"
+            },
+            {
+              "id": "21",
+              "text": "奇幻片"
+            },
+            {
+              "id": "22",
+              "text": "犯罪片"
+            },
+            {
+              "id": "23",
+              "text": "悬疑片"
+            },
+            {
+              "id": "24",
+              "text": "纪录片"
+            },
+            {
+              "id": "25",
+              "text": "邵氏电影"
+            },
+            {
+              "id": "13",
+              "text": "国产剧"
+            },
+            {
+              "id": "14",
+              "text": "香港剧"
+            },
+            {
+              "id": "15",
+              "text": "台湾剧"
+            },
+            {
+              "id": "16",
+              "text": "日本剧"
+            },
+            {
+              "id": "26",
+              "text": "韩国剧"
+            }
+          ],
+          "home": "const cate = env.get(\"category\")\r\n    const page = env.get(\"page\")\r\n    const url = `${env.baseUrl}/vodtype/${cate}-${page}.html`\r\n    const html = await req(url)\r\n    const $ = kitty.load(html)\r\n    return $(\".myui-vodlist li\").toArray().map<IMovie | null>(item => {\r\n      const a = $(item).find(\"a.myui-vodlist__thumb\")\r\n      const title = a.attr(\"title\") ?? \"\"\r\n      const id = a.attr(\"href\") ?? \"\"\r\n      const cover = a.attr(\"data-original\") ?? \"\"\r\n      const remark = a.find(\".pic-text.text-right\").text() ?? \"\"\r\n      return { title, id, cover, remark, playlist: [] }\r\n    }).filter(item => !!item)",
+          "detail": "const id = env.get(\"movieId\")\r\n    const url = `${env.baseUrl}${id}`\r\n    const html = await req(url)\r\n    const $ = kitty.load(html)\r\n    const a = $(\".myui-content__thumb .myui-vodlist__thumb.picture\")\r\n    const cover = a.find(\"img\").attr(\"data-original\") ?? \"\"\r\n    const title = a.attr(\"title\") ?? \"\"\r\n    const remark = $(\".data .text-red\").text() ?? \"\"\r\n    const desc = $(\".data p\").text() ?? \"\"\r\n    const player: IPlaylistVideo[] = $(\".myui-content__list.sort-list li\").toArray().map(item => {\r\n      const a = $(item).find(\"a\")\r\n      const text = a.text() ?? \"\"\r\n      const id = a.attr(\"href\") ?? \"\"\r\n      return { id, text }\r\n    })\r\n    return { id, cover, title, desc, remark, playlist: [{ title: \"百度资源\", videos: player }] }",
+          "search": "//   const wd = env.get(\"keyword\")\r\n  //   const page = env.get(\"page\")\r\n  //   const url = `${env.baseUrl}/vodsearch/${wd}----------${page}---.html`\r\n  //   // 这里可能有CF墙(只需要附带CF-id即可)\r\n  //   const html = await req(url)\r\n  //   const $ = kitty.load(html)\r\n  //   return $(\".myui-vodlist__media li\").toArray().map(item => {\r\n  //     const a = $(item).find(\"a.myui-vodlist__thumb\")\r\n  //     const title = a.attr(\"title\") ?? \"\"\r\n  //     const id = a.attr(\"href\") ?? \"\"\r\n  //     const remark = a.find(\".pic-text.text-right\").text() ?? \"\"\r\n  //     const cover = a.attr(\"data-original\") ?? \"\"\r\n  //     return { title, id, remark, cover, playlist: [] }\r\n  //   })\r\n  //",
+          "parseIframe": "return kitty.utils.getM3u8WithIframe(env)"
+        }
+      },
+      "desc": "2026-12-11新源（高可信）；来源 fcurrk/kitty",
+      "status": true
+    },
+    {
+      "id": "omofun",
+      "name": "Omofun",
+      "api": "https://omofun.link",
+      "type": 1,
+      "nsfw": false,
+      "extra": {
+        "gfw": false,
+        "searchLimit": 16,
+        "js": {
+          "category": [
+            {
+              "text": "电影",
+              "id": "1"
+            },
+            {
+              "text": "电视剧",
+              "id": "2"
+            },
+            {
+              "text": "综艺",
+              "id": "3"
+            },
+            {
+              "text": "动漫",
+              "id": "4"
+            },
+            {
+              "text": "里番",
+              "id": "5"
+            }
+          ],
+          "home": "const cate = env.get('category');\r\n    const page = env.get('page');\r\n    const url = `${env.baseUrl}/vod/show/id/${cate}/page/${page}.html`;\r\n    const html = await req(url);\r\n    const $ = kitty.load(html);\r\n\r\n    return $('.module-poster-item').toArray().map(item => {\r\n      const img = $(item).find('img.lazy');\r\n      const id = $(item).attr('href') ?? '';\r\n      const title = img.attr('alt') ?? '';\r\n      let cover = img.attr('data-original') ?? '';\r\n      if (cover.startsWith('//')) cover = 'https:' + cover;\r\n      const remark = $(item).find('.module-item-note').text() ?? '';\r\n      return { id, title, cover, desc: '', remark, playlist: [] };\r\n    });",
+          "detail": "const id = env.get('movieId');\r\n    const url = `${env.baseUrl}${id}`;\r\n    const html = await req(url);\r\n    const $ = kitty.load(html);\r\n\r\n    const title = $('h1').text().trim();\r\n    const cover = $('.module-info-poster img').attr('data-original') ?? '';\r\n    const desc = $('.module-info-introduction-content p').text().trim();\r\n    const remark = $('.module-info-tag-link').eq(0).text().trim();\r\n\r\n    const baseUrl = env.baseUrl;\r\n    const playlists: IPlaylist[] = [];\r\n\r\n    const tabItems = $('.module-tab-item.tab-item');\r\n    const playContents = $('.module-play-list-content');\r\n\r\n    if (tabItems.length > 0 && tabItems.length === playContents.length) {\r\n      tabItems.each((i, el) => {\r\n        let lineTitle = $(el).text().trim();\r\n        if (!lineTitle || lineTitle === '默认') {\r\n          lineTitle = `线路${i + 1}`;\r\n        }\r\n\r\n        const videos: IPlaylistVideo[] = [];\r\n        playContents.eq(i).find('a.module-play-list-link').each((_, a) => {\r\n          const $a = $(a);\r\n          const text = $a.find('span').text().trim();\r\n          let href = $a.attr('href') ?? '';\r\n          if (href.startsWith('/')) {\r\n            href = `${baseUrl}${href}`;\r\n          }\r\n          videos.push({ text, id: href });\r\n        });\r\n\r\n        if (videos.length > 0) {\r\n          playlists.push({ title: lineTitle, videos });\r\n        }\r\n      });\r\n    } else {\r\n      // fallback：无线路标签时直接遍历所有播放块\r\n      playContents.each((i, el) => {\r\n        const lineTitle = `线路${i + 1}`;\r\n        const videos: IPlaylistVideo[] = [];\r\n\r\n        $(el).find('a.module-play-list-link').each((_, a) => {\r\n          const $a = $(a);\r\n          const text = $a.find('span').text().trim();\r\n          let href = $a.attr('href') ?? '';\r\n          if (href.startsWith('/')) {\r\n            href = `${baseUrl}${href}`;\r\n          }\r\n          videos.push({ text, id: href });\r\n        });\r\n\r\n        if (videos.length > 0) {\r\n          playlists.push({ title: lineTitle, videos });\r\n        }\r\n      });\r\n    }\r\n\r\n    return {\r\n      id,\r\n      title,\r\n      cover,\r\n      desc,\r\n      remark,\r\n      playlist: playlists,\r\n    };",
+          "search": "const keyword = env.get('keyword');\r\n    const page = env.get('page');\r\n    const url = `${env.baseUrl}/vod/search/page/${page}/wd/${keyword}.html`\r\n    const html = await req(url);\r\n    const $ = kitty.load(html);\r\n\r\n    return $('.module-items .module-item').toArray().map(item => {\r\n      const img = $(item).find('img.lazy');\r\n      const id = $(item).attr('href') ?? '';\r\n      const title = img.attr('alt') ?? '';\r\n      let cover = img.attr('data-original') ?? '';\r\n      if (cover.startsWith('//')) cover = 'https:' + cover;\r\n      const remark = $(item).find('.module-item-note').text() ?? '';\r\n      return { id, title, cover, desc: '', remark, playlist: [] };\r\n    });",
+          "parseIframe": "const url = env.get(\"iframe\")\r\n    const html = await req(url)\r\n    const $ = kitty.load(html)\r\n    const script = $(\"script\").toArray().filter(item => {\r\n      const text = $(item).text().trim()\r\n      if (text.startsWith(\"var player_aaaa\")) return true\r\n    })[0]\r\n    let code = $(script).text().trim().replace(\"var player_aaaa=\", \"\")\r\n    code = `(${code})`\r\n    const unsafeObj: { url: string } = eval(code)\r\n    return unsafeObj.url"
+        }
+      },
+      "desc": "2026-12-11新源（待手机验证）；来源 fcurrk/kitty",
+      "status": true
+    },
+    {
+      "id": "yhw",
+      "name": "樱花动漫",
+      "api": "https://www.857yhw.com",
+      "type": 1,
+      "nsfw": false,
+      "extra": {
+        "js": {
+          "category": [
+            {
+              "text": "日漫",
+              "id": "ribendongman"
+            },
+            {
+              "text": "国漫",
+              "id": "guochandongman"
+            },
+            {
+              "text": "美漫",
+              "id": "omeidongman"
+            },
+            {
+              "text": "剧场",
+              "id": "dongmandianying"
+            }
+          ],
+          "home": "const cate = env.get('category')\r\n    const page = env.get('page')\r\n    const url = ['ribendongman', 'guochandongman'].includes(cate)\r\n      ? `${env.baseUrl}/type/${cate}-${page}.html`\r\n      : `${env.baseUrl}/type/${cate}.html`\r\n\r\n    const html = await req(url)\r\n    const $ = kitty.load(html)\r\n\r\n    return $('.myui-vodlist__box').toArray().map(item => {\r\n      const a = $(item).find('a.myui-vodlist__thumb')\r\n      return {\r\n        id: a.attr('href') ?? '',\r\n        title: a.attr('title') ?? '',\r\n        cover: a.attr('data-original') ?? '',\r\n        remark: $(item).find('.pic-text').text().trim(),\r\n        playlist: [],\r\n      }\r\n    })",
+          "detail": "const id = env.get('movieId')\r\n    const html = await req(`${env.baseUrl}${id}`)\r\n    const $ = kitty.load(html)\r\n\r\n    const title = $('.myui-content__detail .title').text().trim()\r\n    const desc = $('.myui-content__detail .data').text().trim()\r\n    const cover = $('.myui-content__thumb .lazyload').attr('data-original') ?? ''\r\n    const remark = $('.myui-content__detail .myui-content__other').text().trim()\r\n\r\n    const baseUrl = env.baseUrl\r\n    const playlists: IPlaylist[] = []\r\n\r\n    $('.tab-content .tab-pane').each((_, tab) => {\r\n      const tabId = $(tab).attr('id') ?? ''\r\n      const tabTitle = $(`.nav-tabs a[href=\"#${tabId}\"]`).text().trim() || '默认线路'\r\n\r\n      const rawLinks = $(tab).find('a[href*=\"/play/\"]').toArray().map(a => ({\r\n        text: $(a).text().trim(),\r\n        fullUrl: `${baseUrl}${a.attribs.href}`,\r\n      }))\r\n\r\n      const videos: IPlaylistVideo[] = []\r\n\r\n      // 插入网页播放按钮（第一集）\r\n      if (rawLinks.length > 0) {\r\n        videos.push({ text: '网页播放', id: rawLinks[0].fullUrl })\r\n      }\r\n\r\n      // 每集链接使用完整网页地址\r\n      for (const { text, fullUrl } of rawLinks) {\r\n        videos.push({ text, id: fullUrl })\r\n      }\r\n\r\n      if (videos.length > 0) {\r\n        playlists.push({ title: tabTitle, videos })\r\n      }\r\n    })\r\n\r\n    return {\r\n      id,\r\n      title,\r\n      cover,\r\n      desc,\r\n      remark,\r\n      playlist: playlists,\r\n    }",
+          "search": "const wd = env.get('keyword')\r\n    const page = env.get('page')\r\n    const html = await req(`${env.baseUrl}/search/${wd}----------${page}---.html`)\r\n    const $ = kitty.load(html)\r\n\r\n    return $('.myui-vodlist__media li.clearfix').toArray().map(item => {\r\n      const a = $(item).find('a.myui-vodlist__thumb')\r\n      return {\r\n        id: a.attr('href') ?? '',\r\n        title: a.attr('title') ?? '',\r\n        cover: a.attr('data-original') ?? '',\r\n        remark: $(item).find('.pic-text').text().trim(),\r\n      }\r\n    })",
+          "parseIframe": "// TODO(d1y): 上游要实现视频链接嗅探\r\n    return \"\""
+        }
+      },
+      "desc": "2026-12-11新源（待手机验证）；来源 fcurrk/kitty",
+      "status": true
+    },
+    {
+      "id": "ysttv$",
+      "name": "影视天堂",
+      "api": "https://ysttv.com",
+      "type": 1,
+      "nsfw": false,
+      "extra": {
+        "js": {
+          "category": [
+            {
+              "text": "电影",
+              "id": "1"
+            },
+            {
+              "text": "电视",
+              "id": "2"
+            },
+            {
+              "text": "综艺",
+              "id": "3"
+            },
+            {
+              "text": "动漫",
+              "id": "4"
+            },
+            {
+              "text": "短剧",
+              "id": "5"
+            }
+          ],
+          "home": "const cate = env.get('category')\r\n    const page = env.get('page')\r\n    const url = `${env.baseUrl}/library/index/c/${cate}/y/all/s/${page}`\r\n    const html = await req(url)\r\n    const $ = kitty.load(html)\r\n    return $(\"main ul.mb-5 > li\").toArray().map(item => {\r\n      const img = $(item).find(\"img\")\r\n      const id = $(item).find(\"a\").attr(\"href\") ?? \"\"\r\n      const cover = img.attr(\"data-src\") ?? \"\"\r\n      const title = img.attr(\"alt\") ?? \"\"\r\n      const remark = parseFloat($(item).find(\".tag.bg-dx-blue\").text()).toFixed(1) || $(item).find(\".text-white\").text()\r\n      return { id, title, cover, remark }\r\n    })",
+          "detail": "const id = env.get(\"movieId\")\r\n    const url = `${env.baseUrl}${id}`\r\n    const html = await req(url)\r\n    const $ = kitty.load(html)\r\n    const title = $(\".text-5xl.font-bold\").text().trim()\r\n    const cover = $(\".border-2.border-white.border-solid img\").attr(\"data-src\")?.trim()\r\n    const _videos = $(\".overflow-auto > ul > li\").toArray().map<IPlaylistVideo>((item) => {\r\n      const a = $(item).find(\"a\")\r\n      const id = $(a).attr(\"href\") ?? \"\"\r\n      const text = ($(a).text() ?? \"\").trim()\r\n      return { id, text }\r\n    })\r\n    const playlist = <IPlaylist[]>[ { title: \"默认\", videos: _videos } ]\r\n    return { id, title, cover, playlist }",
+          "search": "const wd = env.get(\"keyword\")\r\n    const page = env.get(\"page\")\r\n    // FIXME(d1y): 应该添加父id(现在默认是1)\r\n    const url = `${env.baseUrl}/search/index/type/1/keyword/${wd}/page/${page}`\r\n    const html = await req(url)\r\n    const $ = kitty.load(html)\r\n    return $(\"main ul.grid > li\").toArray().map(item => {\r\n      const img = $(item).find(\"img\")\r\n      const id = $(item).find(\"a\").attr(\"href\") ?? \"\"\r\n      const cover = img.attr(\"data-src\") ?? \"\"\r\n      const title = img.attr(\"alt\") ?? \"\"\r\n      // const remark = parseFloat($(item).find(\".tag.bg-dx-blue\").text()).toFixed(1) || $(item).find(\".text-white\").text()\r\n      const remark = \"\"\r\n      return { id, title, cover, remark }\r\n    })",
+          "parseIframe": "const iframe = env.get(\"iframe\")\r\n    const html = await req(`${env.baseUrl}${iframe}`)\r\n    const $ = kitty.load(html)\r\n    return $(\"#mse\").attr(\"data-url\") ?? \"\""
+        }
+      },
+      "desc": "2026-12-11新源（待手机验证）；来源 fcurrk/kitty",
+      "status": true
     }
-  }
-]
+  ],
+  "data": [],
+  "lives": [
+    {
+      "name": "央视/卫视(IPTV4)",
+      "url": "https://live.zbds.top/tv/iptv4.m3u",
+      "type": 0
+    },
+    {
+      "name": "中国频道(iptv-org)",
+      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
+      "type": 0
+    },
+    {
+      "name": "Yoursmile综合",
+      "url": "https://gh-proxy.org/https://raw.githubusercontent.com/yoursmile66/TVBox/main/live.txt",
+      "type": 1
+    },
+    {
+      "name": "vbskycn/tv",
+      "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
+      "type": 0
+    },
+    {
+      "name": "kimwang1978/tv",
+      "url": "https://raw.githubusercontent.com/kimwang1978/collect-tv-txt/main/bbxx_lite.m3u",
+      "type": 0
+    },
+    {
+      "name": "Guovin/tv",
+      "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/ipv4/result.m3u",
+      "type": 0
+    },
+    {
+      "name": "mytv-android/tv",
+      "url": "https://raw.githubusercontent.com/mytv-android/China-TV-Live-M3U8/main/iptv.m3u",
+      "type": 0
+    }
+  ]
+}
